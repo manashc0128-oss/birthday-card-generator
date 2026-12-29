@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CelebrationCraft — Interactive Birthday &amp; Celebration Website Generator</title>
+  <meta name="description" content="Create and download a single-file, interactive birthday or celebration website with embedded photos, background music, and 10 luxury themes. 100% client-side." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="11" fill="url(#brandGrad)" />
+            <path d="M18 8L20.4 14.6L27 17L20.4 19.4L18 26L15.6 19.4L9 17L15.6 14.6L18 8Z" fill="#FFFDF7" />
+            <circle cx="26.5" cy="10.5" r="2" fill="#FFE082" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F59E0B" />
+                <stop offset="0.52" stop-color="#EC4899" />
+                <stop offset="1" stop-color="#7C3AED" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CelebrationCraft</span>
+          <span class="brand-sub">100% Client-Side Single-File Builder</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="loadDemoBtn" class="btn btn-ghost btn-sm" title="Fill form with sample celebration data">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Load Demo
+        </button>
+        <button type="button" id="clearFormBtn" class="btn btn-ghost btn-sm" title="Reset all fields">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Zero Backend &bull; Ready for GitHub Pages &bull; Offline-Capable Export
+      </div>
+      <h1>Craft an Unforgettable <span class="gradient-text">Interactive Celebration</span> Website</h1>
+      <p class="hero-subtitle">
+        Fill in your heartfelt message, upload up to 10 personal photos and a favorite song, choose from 10 handcrafted interactive themes, preview live, and download a single self-contained <code>index.html</code>.
+      </p>
+    </section>
+
+    <form id="generatorForm" novalidate>
+      <!-- STEP 1: CORE DETAILS -->
+      <section class="card-section" aria-labelledby="step1-title">
+        <div class="section-head">
+          <span class="step-pill">01</span>
+          <div>
+            <h2 id="step1-title">Celebration Details</h2>
+            <p>Who are we celebrating today? These details personalize headers, badges, cakes, vinyl labels, and keepsake stamps.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" id="occasionPresets" aria-label="Occasion quick presets">
+          <span class="preset-label">Quick Presets:</span>
+          <button type="button" class="preset-pill is-active" data-occasion="Happy Birthday">Happy Birthday</button>
+          <button type="button" class="preset-pill" data-occasion="Happy Anniversary">Happy Anniversary</button>
+          <button type="button" class="preset-pill" data-occasion="Congratulations">Congratulations</button>
+          <button type="button" class="preset-pill" data-occasion="Happy Valentine's Day">Valentine's Day</button>
+          <button type="button" class="preset-pill" data-occasion="Thinking of You">Thinking of You</button>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="recipientName">Recipient Name <span class="req">*</span></label>
+            <input type="text" id="recipientName" name="recipientName" placeholder="e.g., Aarav, Maya, Mom" maxlength="60" required />
+          </div>
+          <div class="field">
+            <label for="senderName">Sender Name <span class="req">*</span></label>
+            <input type="text" id="senderName" name="senderName" placeholder="e.g., Priyanshu, Your Best Friend" maxlength="60" required />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="occasionTitle">Occasion Title <span class="req">*</span></label>
+            <input type="text" id="occasionTitle" name="occasionTitle" value="Happy Birthday" placeholder="e.g., Happy Birthday" maxlength="70" required />
+          </div>
+          <div class="field">
+            <label for="milestone">Age / Milestone</label>
+            <input type="text" id="milestone" name="milestone" placeholder="e.g., 25, Sweet 16, 5th Year" maxlength="32" />
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth / Special Date</label>
+            <input type="date" id="dob" name="dob" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: HEARTFELT LETTER -->
+      <section class="card-section" aria-labelledby="step2-title">
+        <div class="section-head">
+          <span class="step-pill">02</span>
+          <div>
+            <h2 id="step2-title">Heartfelt Letter</h2>
+            <p>Write a multi-paragraph personal note. Line breaks and paragraphs are preserved beautifully in every theme.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="heartfeltLetter">Your Personal Message <span class="req">*</span></label>
+            <span id="letterCharCount" class="muted-counter">0 characters</span>
+          </div>
+          <textarea id="heartfeltLetter" name="heartfeltLetter" rows="6" maxlength="4000" placeholder="Dear Maya,&#10;&#10;Every single year with you brings brighter laughter, warmer memories, and endless inspiration...&#10;&#10;May this new chapter overflow with adventure, joy, and everything your heart dreams of."></textarea>
+        </div>
+      </section>
+
+      <!-- STEP 3: 5 CUSTOM REASONS / INTERACTIVE NOTES -->
+      <section class="card-section" aria-labelledby="step3-title">
+        <div class="section-head">
+          <span class="step-pill">03</span>
+          <div>
+            <h2 id="step3-title">5 Interactive Reasons / Short Notes</h2>
+            <p>These 5 notes power each template's interactive reveals — popping balloons, releasing sky lanterns, blooming sakura buds, constellation stars, and mystery gifts.</p>
+          </div>
+        </div>
+
+        <div class="reasons-grid">
+          <div class="field reason-field">
+            <label for="reason1"><span class="reason-num">1</span> First Reason / Note</label>
+            <input type="text" id="reason1" name="reason1" maxlength="160" placeholder="Your laugh lights up every single room you walk into." />
+          </div>
+          <div class="field reason-field">
+            <label for="reason2"><span class="reason-num">2</span> Second Reason / Note</label>
+            <input type="text" id="reason2" name="reason2" maxlength="160" placeholder="You turn ordinary coffee runs into unforgettable adventures." />
+          </div>
+          <div class="field reason-field">
+            <label for="reason3"><span class="reason-num">3</span> Third Reason / Note</label>
+            <input type="text" id="reason3" name="reason3" maxlength="160" placeholder="Your kindness makes everyone around you feel deeply valued." />
+          </div>
+          <div class="field reason-field">
+            <label for="reason4"><span class="reason-num">4</span> Fourth Reason / Note</label>
+            <input type="text" id="reason4" name="reason4" maxlength="160" placeholder="You never stop chasing your dreams with grace and grit." />
+          </div>
+          <div class="field reason-field reason-field-full">
+            <label for="reason5"><span class="reason-num">5</span> Fifth Reason / Note</label>
+            <input type="text" id="reason5" name="reason5" maxlength="160" placeholder="Life is simply sweeter, brighter, and better with you in it." />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: PHOTOS & MUSIC -->
+      <section class="card-section" aria-labelledby="step4-title">
+        <div class="section-head">
+          <span class="step-pill">04</span>
+          <div>
+            <h2 id="step4-title">Personal Photos &amp; Background Song</h2>
+            <p>Photos are auto-compressed to crisp ~1080px JPEG and embedded with your MP3 directly inside the single exported HTML file.</p>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <!-- PHOTOS -->
+          <div class="media-panel">
+            <div class="panel-top">
+              <h3>Personal Photos</h3>
+              <span id="photoCountBadge" class="status-chip">0 / 10 photos</span>
+            </div>
+
+            <div id="photoDropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload personal photos">
+              <input type="file" id="photoUpload" accept="image/*" multiple hidden />
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <p class="dropzone-title">Tap or drag 1–10 photos here</p>
+              <p class="dropzone-hint">JPG, PNG, WebP &bull; Auto-optimized to 1080px HD</p>
+            </div>
+
+            <div id="photoPreviewGrid" class="photo-thumb-grid" aria-live="polite"></div>
+          </div>
+
+          <!-- AUDIO -->
+          <div class="media-panel">
+            <div class="panel-top">
+              <h3>Background Song</h3>
+              <span class="status-chip">MP3 / Audio</span>
+            </div>
+
+            <div id="audioDropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload custom background song">
+              <input type="file" id="audioUpload" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden />
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <p class="dropzone-title">Tap or drag a song (MP3 recommended)</p>
+              <p class="dropzone-hint">Loops smoothly on first tap &bull; Keep under ~12 MB for fast GitHub upload</p>
+            </div>
+
+            <div id="audioInfoBox" class="audio-info-box is-hidden">
+              <div class="audio-meta">
+                <div>
+                  <p id="audioFileName" class="audio-name">song.mp3</p>
+                  <p id="audioFileSize" class="audio-size">0 MB</p>
+                </div>
+                <button type="button" id="removeAudioBtn" class="btn-icon-danger" title="Remove background song" aria-label="Remove background song">&times;</button>
+              </div>
+              <audio id="audioPreviewPlayer" controls preload="metadata"></audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: TEMPLATE PICKER -->
+      <section class="card-section" aria-labelledby="step5-title">
+        <div class="section-head">
+          <span class="step-pill">05</span>
+          <div>
+            <h2 id="step5-title">Choose Your Interactive Website Template</h2>
+            <p>Each of the 10 templates features unique high-DPI animations, layered SVG artwork, custom typography, and signature touch interactions.</p>
+          </div>
+        </div>
+
+        <div id="templateGrid" class="template-grid" role="radiogroup" aria-label="Website templates"></div>
+      </section>
+    </form>
+  </main>
+
+  <!-- STICKY ACTION BAR -->
+  <div class="sticky-bar" role="region" aria-label="Preview and export controls">
+    <div class="container sticky-bar-inner">
+      <div class="export-status">
+        <div class="status-line">
+          <span class="status-kicker">Selected Theme:</span>
+          <strong id="selectedTemplateLabel">1. Midnight Candlelight Wish</strong>
+        </div>
+        <div class="status-line status-meta">
+          <span id="estimatedSizeBadge" class="size-badge">Est. Export: ~0.04 MB</span>
+          <span id="sizeWarningText" class="size-warning is-hidden"></span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="previewBtn" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Live Preview
+        </button>
+        <button type="button" id="downloadBtn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Single index.html
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN LIVE PREVIEW MODAL -->
+  <div id="previewModal" class="preview-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="preview-toolbar">
+      <div class="preview-title-wrap">
+        <span class="preview-dot"></span>
+        <h3 id="previewModalTitle">Live Preview</h3>
+      </div>
+
+      <div class="viewport-switcher" role="group" aria-label="Preview screen size">
+        <button type="button" id="previewMobileBtn" class="viewport-btn is-active" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Mobile
+        </button>
+        <button type="button" id="previewDesktopBtn" class="viewport-btn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Desktop
+        </button>
+      </div>
+
+      <div class="preview-right-actions">
+        <button type="button" id="previewDownloadBtn" class="btn btn-primary btn-sm">Download index.html</button>
+        <button type="button" id="closePreviewBtn" class="btn-close-modal" aria-label="Close preview">&times;</button>
+      </div>
+    </div>
+
+    <div class="preview-stage">
+      <div id="previewFrameWrapper" class="preview-frame-wrapper is-mobile">
+        <iframe id="previewIframe" title="Generated celebration website preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- MODULAR GENERATOR SCRIPTS -->
+  <script src="templates-a.js"></script>
+  <script src="templates-b.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
